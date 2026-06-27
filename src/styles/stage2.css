@@ -1,0 +1,240 @@
+/* ── Stage 2: Feature Moment ── */
+.stage2 {
+  height: 200vh;
+  position: relative;
+  background: var(--color-black);
+  overflow: hidden;
+}
+
+/* Gradient fade to next section color at bottom */
+.stage2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-dark-gray) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Ambient Background Elements ── */
+
+/* Subtle grid pattern - FIXED position */
+.stage2__grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black 20%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ambient glow orbs - FIXED position */
+.stage2__glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.stage2__glow--1 {
+  top: 20%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  animation: floatGlow 8s ease-in-out infinite;
+}
+
+.stage2__glow--2 {
+  bottom: 30%;
+  right: 20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+  animation: floatGlow 10s ease-in-out infinite reverse;
+}
+
+.stage2__glow--3 {
+  top: 50%;
+  left: 40%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+  animation: floatGlow 12s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+}
+
+/* Horizontal accent lines - FIXED position */
+.stage2__lines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.stage2__line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 20%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.06) 80%,
+    transparent 100%
+  );
+  left: 0;
+  width: 100%;
+}
+
+.stage2__line:nth-child(1) { top: 25%; }
+.stage2__line:nth-child(2) { top: 50%; }
+.stage2__line:nth-child(3) { top: 75%; }
+
+/* Scroll progress indicator */
+.stage2__progress {
+  position: fixed;
+  left: 3vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.stage2__progress-track {
+  width: 2px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stage2__progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to bottom, rgba(99, 102, 241, 0.8), rgba(139, 92, 246, 0.8));
+  border-radius: 1px;
+  transition: height 0.1s ease-out;
+}
+
+.stage2__progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.stage2__progress-dot--active {
+  background: rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* ── Feature Content ── */
+.stage2__content {
+  position: relative;
+  height: 200vh;
+  width: 100%;
+  z-index: 3;
+}
+
+.stage2__feature {
+  position: fixed;
+  top: 50%;
+  left: 6vw;
+  transform: translateY(-50%) translateX(-60px);
+  opacity: 0;
+  padding: 2rem 2.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.stage2__feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.stage2__feature-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+
+.stage2__feature-desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 380px;
+}
+
+.stage2__feature-line {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.5) 0%, rgba(139, 92, 246, 0.5) 100%);
+  margin-top: 1.5rem;
+  border-radius: 1px;
+}
+
+/* Hide progress indicator on mobile */
+@media (max-width: 768px) {
+  .stage2__progress {
+    display: none;
+  }
+
+  .stage2__feature {
+    left: 5vw;
+    right: 5vw;
+    padding: 1.5rem 2rem;
+  }
+}

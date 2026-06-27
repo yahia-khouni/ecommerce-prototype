@@ -1,0 +1,98 @@
+/* ── Product Card ── */
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f0ece6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-card__shoe-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.product-card:hover .product-card__shoe-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.product-card__info {
+  padding: 1.2rem 1.4rem;
+  position: relative;
+}
+
+.product-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.3rem;
+}
+
+.product-card__price {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #666;
+}
+
+.product-card__colors {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.product-card__color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-card__color-dot:hover {
+  transform: scale(1.3);
+}
+
+.product-card__color-dot--active {
+  border-color: var(--text-dark);
+}
+
+.product-card__cart-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--text-dark);
+  color: #fff;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.product-card:hover .product-card__cart-btn {
+  transform: translateY(0);
+}

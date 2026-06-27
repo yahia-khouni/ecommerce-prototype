@@ -1,0 +1,180 @@
+/* ── Stage 3: Categories Grid ── */
+.stage3 {
+  min-height: 100vh;
+  padding: 6rem 6vw 4rem;
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  background: var(--color-dark-gray);
+}
+
+/* Gradient fade to next section color at bottom */
+.stage3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-gray) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stage3__content {
+  position: relative;
+  z-index: 5;
+  width: min(62vw, 820px);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 2.5rem 3rem 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.stage3__header {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.stage3__subtitle {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.stage3__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, minmax(56px, auto));
+  gap: 1rem;
+}
+
+/* Asymmetric layout so cards feel editorial and not uniform */
+.stage3__card:nth-child(1) {
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 3;
+}
+
+.stage3__card:nth-child(2) {
+  grid-column: 5 / span 2;
+  grid-row: 1 / span 2;
+}
+
+.stage3__card:nth-child(3) {
+  grid-column: 1 / span 2;
+  grid-row: 4 / span 2;
+}
+
+.stage3__card:nth-child(4) {
+  grid-column: 3 / span 4;
+  grid-row: 4 / span 2;
+}
+
+.stage3__card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  min-height: 150px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage3__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.stage3__card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.stage3__card:hover .stage3__card-img {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+.stage3__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.stage3__card-label {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.4rem;
+  z-index: 2;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.stage3__card-count {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+  .stage3__content {
+    width: calc(100% - 2rem);
+    padding: 2rem;
+    margin: 0 1rem;
+  }
+
+  .stage3__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .stage3__card:nth-child(1),
+  .stage3__card:nth-child(2),
+  .stage3__card:nth-child(3),
+  .stage3__card:nth-child(4) {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+
+  .stage3__card {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage3__content {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .stage3__grid {
+    grid-template-columns: 1fr;
+  }
+}
